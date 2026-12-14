@@ -2,26 +2,30 @@ import { IonRippleEffect } from '@ionic/react'
 import { memo, type ReactNode } from 'react'
 import { LABELS } from '../i18n/labels'
 import { cx } from '../lib/class-names'
-import { EraserIcon, MultiSelectIcon, PencilIcon, UndoIcon } from './icons'
+import { EraserIcon, MultiSelectIcon, PaletteIcon, PencilIcon, UndoIcon } from './icons'
 
 interface ToolbarProps {
   readonly pencil: boolean
   readonly multiSelect: boolean
+  readonly paint: boolean
   readonly canUndo: boolean
   readonly onUndo: () => void
   readonly onErase: () => void
   readonly onTogglePencil: () => void
   readonly onToggleMultiSelect: () => void
+  readonly onTogglePaint: () => void
 }
 
 export const Toolbar = memo(function Toolbar({
   pencil,
   multiSelect,
+  paint,
   canUndo,
   onUndo,
   onErase,
   onTogglePencil,
   onToggleMultiSelect,
+  onTogglePaint,
 }: ToolbarProps) {
   return (
     <div className="toolbar">
@@ -40,6 +44,13 @@ export const Toolbar = memo(function Toolbar({
         onClick={onToggleMultiSelect}
         active={multiSelect}
         badge={multiSelect ? 'ON' : 'OFF'}
+      />
+      <ToolButton
+        icon={<PaletteIcon />}
+        label={LABELS.game.paint}
+        onClick={onTogglePaint}
+        active={paint}
+        badge={paint ? 'ON' : 'OFF'}
       />
     </div>
   )

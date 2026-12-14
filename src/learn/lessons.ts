@@ -466,7 +466,7 @@ export const LESSONS: readonly Lesson[] = [
       },
       {
         text: '¿Y con 16? En 2012, McGuire, Tugemann y Civario lo revisaron por computadora. Hay unos 5.500 millones de grillas esencialmente distintas, y en ninguna encontraron 16 pistas que den una sola solución. Por eso 17 es el mínimo.',
-        diagram: { grid: SEVENTEEN, marks: { focus: rect(1, 1, 9, 9).filter((cell, i) => SEVENTEEN[i] !== '0') } },
+        diagram: { grid: SEVENTEEN, marks: { focus: rect(1, 1, 9, 9).filter((_cell, i) => SEVENTEEN[i] !== '0') } },
       },
     ],
   },

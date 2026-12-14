@@ -1,6 +1,6 @@
 import type { CellState, GameState } from '../interfaces/game'
 import type { GameAction } from '../interfaces/game-action'
-import { eraseCells, placeValue, toggleNotes } from './cell-edits'
+import { eraseCells, paintCells, placeValue, toggleNotes } from './cell-edits'
 import { GAME_MODES } from './game-modes'
 import { applyMove, applySelect } from './selection'
 
@@ -24,6 +24,10 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
     case 'erase':
       return state.status === 'playing'
         ? commit(state, eraseCells(state.cells, state.selection))
+        : state
+    case 'paint':
+      return state.status === 'playing'
+        ? commit(state, paintCells(state.cells, state.selection, action.color))
         : state
     case 'undo':
       return state.status === 'playing' ? undo(state) : state

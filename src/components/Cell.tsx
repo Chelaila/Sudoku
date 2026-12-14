@@ -26,6 +26,7 @@ export const Cell = memo(function Cell(cell: CellView) {
         cell.wrong && 'is-wrong',
       )}
       data-index={cell.index}
+      data-color={cell.color || undefined}
       data-row={row}
       data-col={col}
       aria-label={LABELS.game.cell(row + 1, col + 1)}

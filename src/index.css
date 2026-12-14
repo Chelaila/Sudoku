@@ -34,6 +34,16 @@
   --cell-same: #cbdaf5;
   --cell-selected: #b0cbf5;
   --cell-conflict: #fadede;
+  /* Player cell colors (mixed with --surface, so they adapt to every theme). */
+  --paint-1: #3b82f6;
+  --paint-2: #22c55e;
+  --paint-3: #eab308;
+  --paint-4: #f97316;
+  --paint-5: #ec4899;
+  --paint-6: #8b5cf6;
+  /* Lesson diagrams: the two sides of a chain / set. */
+  --mark-a: #2f6fde;
+  --mark-b: #1e9e5a;
 
   /* Size + line knobs (overridden by data-text-size / data-thick-lines). */
   --ui-scale: 1;
@@ -76,6 +86,9 @@
   --cell-same: #263a5a;
   --cell-selected: #2b4a7c;
   --cell-conflict: #3a1d24;
+  /* Lesson diagrams: the two sides of a chain / set. */
+  --mark-a: #5b9bff;
+  --mark-b: #3ccf85;
 }
 
 /* ---------- Paper: warm newspaper look, less glare ---------- */
@@ -108,6 +121,9 @@
   --cell-same: #e0d3ae;
   --cell-selected: #c8d6ee;
   --cell-conflict: #f2d2c6;
+  /* Lesson diagrams: the two sides of a chain / set. */
+  --mark-a: #1f4f9e;
+  --mark-b: #2e7d4a;
 }
 
 /* ---------- Contrast light: pure black on white ---------- */
@@ -140,6 +156,9 @@
   --cell-same: #ffe36b;
   --cell-selected: #9db6ff;
   --cell-conflict: #ffc4c4;
+  /* Lesson diagrams: the two sides of a chain / set. */
+  --mark-a: #0033cc;
+  --mark-b: #006b2e;
 }
 
 /* ---------- Contrast dark: black, white and yellow, no glare ---------- */
@@ -172,6 +191,9 @@
   --cell-same: #4d3f00;
   --cell-selected: #1f4fbf;
   --cell-conflict: #5c0f0f;
+  /* Lesson diagrams: the two sides of a chain / set. */
+  --mark-a: #4da3ff;
+  --mark-b: #3cff8a;
 }
 
 /* ---------- Sizes ---------- */

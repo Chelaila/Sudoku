@@ -19,7 +19,7 @@ export function createGame(
     solution: [...solution].map(Number),
     cells: [...puzzle.grid].map((char) => {
       const value = Number(char) || 0
-      return { value, notes: NO_NOTES, given: value !== 0 }
+      return { value, notes: NO_NOTES, given: value !== 0, color: 0 }
     }),
     selection: [],
     pencil: false,

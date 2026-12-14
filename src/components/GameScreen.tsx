@@ -6,6 +6,7 @@ import { gameReducer } from '../game/game-reducer'
 import { useAutosave } from '../game/use-autosave'
 import { useGameFeedback } from '../game/use-game-feedback'
 import { useTimer } from '../game/use-timer'
+import { useRecordResult } from '../history/use-record-result'
 import { LABELS, MODE_LABELS } from '../i18n/labels'
 import type { GameState } from '../interfaces/game'
 import type { SelectMode } from '../interfaces/game-action'
@@ -15,6 +16,7 @@ import { tapFeedback } from '../platform/haptics'
 import { useAppBackground } from '../platform/use-app-background'
 import { useSettings } from '../settings/settings-context'
 import { Board } from './Board'
+import { ColorPad } from './ColorPad'
 import { DirectionPad } from './DirectionPad'
 import { GameHeader } from './GameHeader'
 import { NumberPad } from './NumberPad'
@@ -35,6 +37,7 @@ export function GameScreen({ initialGame, initialElapsedMs, onNewGame, onExit }:
   const [state, dispatch] = useReducer(gameReducer, initialGame)
   const [paused, setPaused] = useState(false)
   const [multiSelect, setMultiSelect] = useState(false)
+  const [paintMode, setPaintMode] = useState(false)
   const [settingsOpen, setSettingsOpen] = useState(false)
   const pausedBeforeSettings = useRef(false)
   const playing = state.status === 'playing'
@@ -45,6 +48,7 @@ export function GameScreen({ initialGame, initialElapsedMs, onNewGame, onExit }:
   const togglePause = useCallback(() => setPaused((value) => !value), [])
   useAppBackground(pause)
   useAutosave(state, elapsedMs)
+  useRecordResult(state, elapsedMs)
   useGameFeedback(state, settings.haptics)
 
   // Settings pause the clock while open and restore the previous state after.
@@ -84,9 +88,21 @@ export function GameScreen({ initialGame, initialElapsedMs, onNewGame, onExit }:
     [settings.haptics, multiSelect],
   )
   const undo = useCallback(() => dispatch({ type: 'undo' }), [])
-  const erase = useCallback(() => dispatch({ type: 'erase' }), [])
   const togglePencil = useCallback(() => dispatch({ type: 'togglePencil' }), [])
   const toggleMultiSelect = useCallback(() => setMultiSelect((value) => !value), [])
+  const togglePaint = useCallback(() => setPaintMode((value) => !value), [])
+  const paint = useCallback(
+    (color: number) => {
+      if (settings.haptics) tapFeedback()
+      dispatch({ type: 'paint', color })
+    },
+    [settings.haptics],
+  )
+  // In color mode the eraser removes colors; digits stay.
+  const erase = useCallback(
+    () => dispatch(paintMode ? { type: 'paint', color: 0 } : { type: 'erase' }),
+    [paintMode],
+  )
 
   const { checksAgainstSolution, maxMistakes } = GAME_MODES[state.mode]
   const oneHand = settings.hand !== 'both'
@@ -95,14 +111,18 @@ export function GameScreen({ initialGame, initialElapsedMs, onNewGame, onExit }:
     <Toolbar
       pencil={state.pencil}
       multiSelect={multiSelect}
+      paint={paintMode}
       canUndo={playing && state.history.length > 0}
       onUndo={undo}
       onErase={erase}
       onTogglePencil={togglePencil}
       onToggleMultiSelect={toggleMultiSelect}
+      onTogglePaint={togglePaint}
     />
   )
-  const numberPad = (
+  const numberPad = paintMode ? (
+    <ColorPad onColor={paint} />
+  ) : (
     <NumberPad counts={digitCounts} noteMode={state.pencil || notesForMany} onDigit={inputDigit} />
   )
 
@@ -138,7 +158,9 @@ export function GameScreen({ initialGame, initialElapsedMs, onNewGame, onExit }:
           </div>
 
           <div className={cx('game__controls', `is-hand-${settings.hand}`, oneHand && 'is-one-hand')}>
-            <p className={cx('multi-hint', notesForMany && 'is-visible')}>{LABELS.game.multiNote}</p>
+            <p className={cx('multi-hint', (paintMode || notesForMany) && 'is-visible')}>
+              {paintMode ? LABELS.game.paintHint : LABELS.game.multiNote}
+            </p>
             {oneHand ? (
               <>
                 <div className="one-hand__side">

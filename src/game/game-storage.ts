@@ -26,7 +26,9 @@ export function loadGame(): SavedGame | null {
       saved.version === 1 &&
       saved.state?.cells?.length === CELL_COUNT &&
       saved.state.status === 'playing'
-    return valid ? saved : null
+    if (!valid) return null
+    const cells = saved.state.cells.map((cell) => ({ ...cell, color: cell.color ?? 0 }))
+    return { ...saved, state: { ...saved.state, cells } }
   } catch {
     return null
   }

@@ -86,3 +86,28 @@ export const BackIcon = () => (
     <path d="M15 18l-6-6 6-6" />
   </Icon>
 )
+
+export const BookIcon = () => (
+  <Icon>
+    <path d="M4 5.5A2.5 2.5 0 016.5 3H20v15H6.5A2.5 2.5 0 004 20.5z" />
+    <path d="M4 20.5A2.5 2.5 0 006.5 23H20v-5" />
+    <path d="M9 8h7" />
+  </Icon>
+)
+
+export const HistoryIcon = () => (
+  <Icon>
+    <path d="M3 12a9 9 0 103-6.7L3 8" />
+    <path d="M3 3v5h5" />
+    <path d="M12 7v5l3 2" />
+  </Icon>
+)
+
+export const PaletteIcon = () => (
+  <Icon>
+    <path d="M12 3a9 9 0 100 18c1.1 0 1.7-.8 1.7-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.8-1.7 1.7-1.7H16a5 5 0 005-5C21 6.6 17 3 12 3z" />
+    <circle cx="7.5" cy="11" r="1" />
+    <circle cx="10" cy="7" r="1" />
+    <circle cx="15" cy="7" r="1" />
+  </Icon>
+)

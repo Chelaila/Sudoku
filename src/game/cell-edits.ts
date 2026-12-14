@@ -42,6 +42,16 @@ export function eraseCells(cells: Cells, indices: readonly number[]): Cells {
   return updateCells(cells, indices, (c) => (c.given ? c : patch(c, 0, NO_NOTES)))
 }
 
+/**
+ * Paints every selected cell, givens included (they are part of chains too).
+ * If all of them already have that color it is removed instead (toggle).
+ */
+export function paintCells(cells: Cells, indices: readonly number[], color: number): Cells {
+  const clearing = color !== 0 && indices.every((index) => cells[index].color === color)
+  const next = clearing ? 0 : color
+  return updateCells(cells, indices, (c) => (c.color === next ? c : { ...c, color: next }))
+}
+
 function isBlocked(cells: Cells, index: number, digit: number): boolean {
   return PEERS[index].some((peer) => cells[peer].value === digit)
 }

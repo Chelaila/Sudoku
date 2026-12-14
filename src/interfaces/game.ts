@@ -19,6 +19,8 @@ export interface CellState {
   readonly notes: number
   /** Part of the original puzzle: locked and drawn differently. */
   readonly given: boolean
+  /** Player's highlight color, 1–PAINT_COLORS (see game/paint.ts); 0 = none. */
+  readonly color: number
 }
 
 export interface GameState {

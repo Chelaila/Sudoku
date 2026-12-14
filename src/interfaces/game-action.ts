@@ -15,5 +15,7 @@ export type GameAction =
   /** `asNote` forces a pencil mark (Shift+digit) even with the pencil off. */
   | { readonly type: 'input'; readonly digit: number; readonly asNote: boolean }
   | { readonly type: 'erase' }
+  /** Paints the selection; 0 removes the color. */
+  | { readonly type: 'paint'; readonly color: number }
   | { readonly type: 'togglePencil' }
   | { readonly type: 'undo' }

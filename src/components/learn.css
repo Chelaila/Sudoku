@@ -1,0 +1,273 @@
+/* ---------- Lesson list ---------- */
+
+.learn__intro {
+  margin: 16px 16px 4px;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+
+.learn__name {
+  font-weight: 700;
+}
+
+.learn__stuck {
+  margin: 16px 16px calc(20px + var(--ion-safe-area-bottom, 0px));
+  padding: 14px 16px;
+  border: 1.5px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--accent-soft);
+}
+
+.learn__stuck h2 {
+  margin: 0 0 4px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.learn__stuck p {
+  margin: 0 0 8px;
+  font-size: 0.86rem;
+  line-height: 1.4;
+  color: var(--text-muted);
+}
+
+.learn__stuck ol {
+  margin: 0;
+  padding-left: 1.4em;
+}
+
+.learn__stuck li {
+  padding-block: 2px;
+}
+
+.learn__stuck button {
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+/* ---------- Lesson stepper ---------- */
+
+.lesson__body {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 12px 16px 20px;
+}
+
+.lesson__meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.lesson__progress {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.lesson__text {
+  margin: 14px 0 0;
+  font-size: 1.02rem;
+  line-height: 1.55;
+}
+
+.lesson__spot {
+  margin-top: 16px;
+  padding: 12px 14px;
+  border-left: 4px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  background: var(--surface);
+}
+
+.lesson__spot h2 {
+  margin: 0 0 4px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.lesson__spot p {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.lesson__footer {
+  --padding-start: 16px;
+  --padding-end: 16px;
+  --padding-top: 8px;
+  --padding-bottom: 8px;
+}
+
+.lesson__nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+/* ---------- Diagram (read-only board, reuses .cell from game.css) ---------- */
+
+.diagram__frame {
+  container-type: inline-size;
+  width: 100%;
+  max-width: min(100%, calc(100svh - 300px));
+  min-width: 240px;
+  margin-inline: auto;
+}
+
+.diagram {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  grid-template-rows: repeat(9, 1fr);
+  aspect-ratio: 1;
+  width: 100%;
+  border: var(--line-thick) solid var(--grid-thick);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--surface);
+}
+
+/* Deduced in this step: accent color plus a ring, not color alone. */
+.diagram .cell.is-placed .cell__value {
+  color: var(--accent);
+  font-weight: 800;
+}
+
+.diagram .cell.is-placed::after {
+  content: '';
+  position: absolute;
+  inset: 12%;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.cell__notes > .is-struck {
+  color: var(--danger);
+  font-weight: 800;
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+}
+
+/*
+ * Marks. Every one has a shape cue on top of its color (corner flags,
+ * hatching, dotted frame), so lessons work in high contrast and for
+ * color blindness. Order = priority: later rules win.
+ */
+.diagram .cell.is-mark-unit {
+  background-color: var(--cell-related);
+}
+
+.diagram .cell.is-mark-blocked {
+  background-image: repeating-linear-gradient(
+    135deg,
+    transparent 0 4px,
+    color-mix(in srgb, var(--text-muted) 38%, transparent) 4px 6px
+  );
+}
+
+/* Side A: tint + flag in the top-left corner. */
+.diagram .cell.is-mark-a {
+  background-color: color-mix(in srgb, var(--mark-a) 22%, var(--surface));
+  background-image: linear-gradient(135deg, var(--mark-a) 0 16%, transparent 16%);
+}
+
+/* Side B: tint + flag in the bottom-right corner. */
+.diagram .cell.is-mark-b {
+  background-color: color-mix(in srgb, var(--mark-b) 22%, var(--surface));
+  background-image: linear-gradient(315deg, var(--mark-b) 0 16%, transparent 16%);
+}
+
+/* Both sides: stripes of the two colors. */
+.diagram .cell.is-mark-both {
+  background-color: var(--surface);
+  background-image: repeating-linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--mark-a) 30%, transparent) 0 4px,
+    color-mix(in srgb, var(--mark-b) 30%, transparent) 4px 8px
+  );
+}
+
+.diagram .cell.is-mark-target {
+  background-color: color-mix(in srgb, var(--danger) 12%, var(--surface));
+  outline: 2px dotted var(--danger);
+  outline-offset: -4px;
+}
+
+.diagram .cell.is-mark-focus {
+  box-shadow: inset 0 0 0 3px var(--accent);
+}
+
+.diagram .cell.is-mark-dim {
+  background-color: var(--surface-2);
+  background-image: none;
+}
+
+.diagram .cell.is-mark-dim > * {
+  opacity: 0.3;
+}
+
+/* ---------- Digit comparison (set-equivalence lessons) ---------- */
+
+.compare {
+  margin-top: 12px;
+  overflow-x: auto;
+}
+
+.compare table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.9rem;
+}
+
+.compare th,
+.compare td {
+  padding: 5px 2px;
+  border-bottom: 1px solid var(--border);
+  text-align: center;
+}
+
+.compare th[scope='row'] {
+  padding-right: 8px;
+  text-align: left;
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+.compare thead th {
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.compare tr.is-a th[scope='row'] {
+  border-left: 4px solid var(--mark-a);
+  padding-left: 6px;
+}
+
+.compare tr.is-b th[scope='row'] {
+  border-left: 4px dashed var(--mark-b);
+  padding-left: 6px;
+}
+
+.compare__result {
+  margin: 8px 0 0;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--danger);
+}
+
+.compare__result.is-equal {
+  color: var(--accent);
+}

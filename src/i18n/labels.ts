@@ -1,4 +1,5 @@
 import type { GameMode } from '../interfaces/game'
+import type { LessonLevel } from '../interfaces/lesson'
 import type { OptionLabel } from '../interfaces/option-label'
 import type { Difficulty } from '../interfaces/puzzle'
 import type { HandMode, TextSize, ThemeChoice, ToggleSetting } from '../interfaces/settings'
@@ -70,6 +71,13 @@ export const TOGGLE_LABELS: Readonly<Record<ToggleSetting, OptionLabel>> = {
   haptics: { name: 'Vibración', description: 'Vibra al tocar números y al equivocarte.' },
 }
 
+export const LEVEL_LABELS: Readonly<Record<LessonLevel, string>> = {
+  basic: 'Básico',
+  intermediate: 'Intermedio',
+  advanced: 'Avanzado',
+  theory: 'Teoría y curiosidades',
+}
+
 export const LABELS = {
   appTitle: 'Sudoku',
   menu: {
@@ -78,6 +86,10 @@ export const LABELS = {
     mode: 'Tipo de juego',
     start: 'Jugar',
     continue: 'Continuar partida',
+    learn: 'Guías de técnicas',
+    learnDetail: 'Aprende a resolver paso a paso, con ejemplos',
+    history: 'Historial',
+    historyDetail: 'Tus partidas, récords y promedios',
     rating: (min: number, max: number) =>
       max >= 100 ? `SE ${min.toFixed(1)}+` : `SE ${min.toFixed(1)}–${(max - 0.1).toFixed(1)}`,
   },
@@ -91,6 +103,12 @@ export const LABELS = {
     erase: 'Borrar',
     pencil: 'Lápiz',
     multi: 'Varias',
+    paint: 'Color',
+    paintHint: 'Toca un color para pintar las celdas elegidas',
+    colors: ['Azul', 'Verde', 'Amarillo', 'Naranja', 'Rosa', 'Violeta'],
+    clearColor: 'Quitar',
+    colorKey: (name: string) => `Pintar de ${name.toLowerCase()}`,
+    clearColorKey: 'Quitar color',
     multiNote: 'Varias celdas: el número va como nota en todas',
     remaining: (count: number) => `quedan ${count}`,
     board: 'Tablero de sudoku',
@@ -114,6 +132,42 @@ export const LABELS = {
     easyViewDetail:
       'Números muy grandes, contraste máximo, líneas gruesas y errores marcados con forma.',
     reset: 'Volver a lo normal',
+  },
+  history: {
+    title: 'Historial',
+    empty: 'Todavía no terminaste ninguna partida. Cuando ganes o pierdas una, aparece aquí.',
+    played: 'Jugadas',
+    won: 'Ganadas',
+    winRate: 'Victorias',
+    byDifficulty: 'Por dificultad',
+    wins: (won: number, played: number) => `${won} de ${played} ganadas`,
+    best: 'Mejor',
+    average: 'Promedio',
+    noWins: 'Sin victorias todavía',
+    recent: 'Partidas',
+    resultWon: 'Resuelto',
+    resultLost: 'Perdida',
+    mistakes: (count: number) => (count === 1 ? '1 error' : `${count} errores`),
+    clear: 'Borrar historial',
+    clearConfirm: '¿Borrar todo el historial? No se puede deshacer.',
+    cancel: 'Cancelar',
+    confirmClear: 'Borrar',
+  },
+  learn: {
+    title: 'Guías',
+    back: 'Volver',
+    intro: 'Técnicas ordenadas de la más simple a la más avanzada. Cada guía muestra un ejemplo real paso a paso.',
+    stuckTitle: 'Si te trabas',
+    stuckDetail: 'Prueba las técnicas en este orden: casi siempre la que destraba es la primera que no revisaste.',
+    step: (current: number, total: number) => `Paso ${current} de ${total}`,
+    previous: 'Anterior',
+    next: 'Siguiente',
+    finish: 'Terminar',
+    spotTitle: 'Cómo verlo jugando',
+    diagram: 'Ejemplo de la técnica',
+    compareEqual: 'Mismos dígitos en los dos lados',
+    compareDiff: 'Los dos lados no coinciden',
+    digit: 'Dígito',
   },
   result: {
     won: '¡Resuelto!',

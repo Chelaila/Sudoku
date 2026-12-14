@@ -113,6 +113,26 @@
   background-color: var(--cell-related);
 }
 
+/* Player colors: tint + a corner flag. The flag stays visible under the
+   selection / same-digit highlights, so a colored cell never gets lost. */
+.cell[data-color] {
+  background-color: color-mix(in srgb, var(--paint) 34%, var(--surface));
+  background-image: linear-gradient(135deg, var(--paint) 0 15%, transparent 15%);
+}
+
+.cell[data-color='1'],
+.color-pad__swatch[data-color='1'] { --paint: var(--paint-1); }
+.cell[data-color='2'],
+.color-pad__swatch[data-color='2'] { --paint: var(--paint-2); }
+.cell[data-color='3'],
+.color-pad__swatch[data-color='3'] { --paint: var(--paint-3); }
+.cell[data-color='4'],
+.color-pad__swatch[data-color='4'] { --paint: var(--paint-4); }
+.cell[data-color='5'],
+.color-pad__swatch[data-color='5'] { --paint: var(--paint-5); }
+.cell[data-color='6'],
+.color-pad__swatch[data-color='6'] { --paint: var(--paint-6); }
+
 .cell.is-conflict {
   background-color: var(--cell-conflict);
 }
@@ -219,7 +239,7 @@
 
 .toolbar {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   gap: 8px;
 }
 
@@ -340,6 +360,37 @@
 
 .numpad__key.is-done {
   opacity: 0.35;
+}
+
+/* Color mode: 6 swatches + "remove" in place of the digits. */
+.color-pad {
+  grid-template-columns: repeat(7, 1fr);
+}
+
+.color-pad .numpad__left {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.color-pad__swatch {
+  width: min(60%, 2rem);
+  aspect-ratio: 1;
+  border: 2px solid var(--paint);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--paint) 55%, var(--surface));
+}
+
+/* "Remove": an empty ring crossed out. */
+.color-pad__swatch.is-clear {
+  border-color: var(--text-muted);
+  background: linear-gradient(
+    135deg,
+    transparent calc(50% - 1px),
+    var(--text-muted) calc(50% - 1px) calc(50% + 1px),
+    transparent calc(50% + 1px)
+  );
 }
 
 /* Very large text + both hands: 9 keys no longer fit one row. */
